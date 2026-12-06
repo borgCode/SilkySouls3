@@ -8,6 +8,17 @@ namespace SilkySouls3.Services
 {
     public class SettingsService(IMemoryService memoryService) : ISettingsService
     {
+        private static readonly byte[] InGameMusicVolumeRead = [0x0F, 0xB6, 0x48, 0x0C];
+        private static readonly byte[] InGameMusicVolumeReadMuted = [0x0F, 0xB6, 0xCB, 0x90];
+        public void ToggleDisableInGameMusic(bool isDisableInGameMusicEnabled)
+        {
+            var address = Patches.StartInGameMusicPatch;
+            var desired = isDisableInGameMusicEnabled
+                ? InGameMusicVolumeReadMuted
+                : InGameMusicVolumeRead;
+            memoryService.WriteBytes(address, desired);
+        }
+
         public void Quitout() =>
             memoryService.Write(memoryService.Read<nint>(MenuMan.Base) + MenuMan.Quitout, true);
 

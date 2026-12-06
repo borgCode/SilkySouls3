@@ -92,6 +92,20 @@ namespace SilkySouls3.ViewModels
             }
         }
 
+        private bool _isDisableInGameMusicEnabled;
+
+        public bool IsDisableInGameMusicEnabled
+        {
+            get => _isDisableInGameMusicEnabled;
+            set
+            {
+                if (!SetProperty(ref _isDisableInGameMusicEnabled, value)) return;
+                SettingsManager.Default.DisableInGameMusic = value;
+                SettingsManager.Default.Save();
+                if (_isAttached) _settingsService.ToggleDisableInGameMusic(_isDisableInGameMusicEnabled);
+            }
+        }
+
         private bool _isHotkeyReminderEnabled;
 
         public bool IsHotkeyReminderEnabled
@@ -254,6 +268,7 @@ namespace SilkySouls3.ViewModels
             stateService.Subscribe(State.NotLoaded, OnGameNotLoaded);
             stateService.Subscribe(State.Detached, OnGameDetached);
             stateService.Subscribe(State.Attached, OnAttached);
+            stateService.Subscribe(State.AppClosing, OnAppClosing);
 
             RegisterHotkeys();
             LoadHotkeyDisplays();
@@ -438,6 +453,9 @@ namespace SilkySouls3.ViewModels
             _isDisableMenuMusicEnabled = SettingsManager.Default.DisableMenuMusic;
             OnPropertyChanged(nameof(IsDisableMenuMusicEnabled));
 
+            _isDisableInGameMusicEnabled = SettingsManager.Default.DisableInGameMusic;
+            OnPropertyChanged(nameof(IsDisableInGameMusicEnabled));
+
             _isDefaultSoundChangeEnabled = SettingsManager.Default.DefaultSoundChangeEnabled;
             OnPropertyChanged(nameof(IsDefaultSoundChangeEnabled));
 
@@ -452,6 +470,12 @@ namespace SilkySouls3.ViewModels
 
         private void OnGameDetached() => _isAttached = false;
 
+        private void OnAppClosing()
+        {
+            if (_isAttached && IsDisableInGameMusicEnabled)
+                _settingsService.ToggleDisableInGameMusic(false);
+        }
+
         private void OnNewGameStart()
         {
             if (!IsHotkeyReminderEnabled) return;
@@ -463,6 +487,8 @@ namespace SilkySouls3.ViewModels
         public void OnAttached()
         {
             _isAttached = true;
+            _settingsService.ToggleDisableInGameMusic(IsDisableInGameMusicEnabled);
+
             if (IsDefaultSoundChangeEnabled) _settingsService.PatchDefaultSound(DefaultSoundVolume);
             if (IsDisableMenuMusicEnabled) _settingsService.ToggleDisableMusic(true);
         }

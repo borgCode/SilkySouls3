@@ -468,6 +468,7 @@ namespace SilkySouls3.Memory
             public static nint IsWorldPaused;
             public static nint AccessFullShop;
             public static nint DefaultSoundVolWrite;
+            public static nint StartInGameMusicPatch;
             public static nint StartMenuMusicPatch;
         }
 
@@ -1474,6 +1475,25 @@ namespace SilkySouls3.Memory
                 Version1_14_0_0 or Version1_15_0_0 => 0x59E276,
                 Version1_15_1_0 => 0x5A0376,
                 Version1_15_2_0 => 0x5A0366,
+                _ => 0
+            };
+
+            Patches.StartInGameMusicPatch = moduleBase + Version switch
+            {
+                Version1_3_2_0 => 0x7B6E1F,
+                Version1_4_1_0 or Version1_4_2_0 or Version1_4_3_0 => 0x7B74BF,
+                Version1_5_0_0 => 0x7B7A9F,
+                Version1_5_1_0 => 0x7B78CF,
+                Version1_6_0_0 => 0x7B7E9F,
+                Version1_7_0_0 => 0x7B8DAF,
+                Version1_8_0_0 or Version1_9_0_0 or Version1_10_0_0 => 0x7C1AEF,
+                Version1_11_0_0 => 0x7C6A5F,
+                Version1_12_0_0 => 0x7C71EF,
+                Version1_13_0_0 => 0x7C73DF,
+                Version1_14_0_0 => 0x7C74CF,
+                Version1_15_0_0 => 0x7C750F,
+                Version1_15_1_0 => 0x7CF49F,
+                Version1_15_2_0 => 0x7CF84F,
                 _ => 0
             };
 
