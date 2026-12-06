@@ -18,6 +18,7 @@ namespace SilkySouls3.Utilities
         public bool StutterFix { get; set; }
         public bool AlwaysOnTop { get; set; }
         public bool DisableMenuMusic { get; set; }
+        public bool DisableInGameMusic { get; set; }
         public bool HotkeyReminder { get; set; }
         public bool DefaultSoundChangeEnabled { get; set; }
         [DefaultValue(3)] public int DefaultSoundVolume { get; set; }

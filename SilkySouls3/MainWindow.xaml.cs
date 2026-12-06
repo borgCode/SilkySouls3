@@ -280,6 +280,7 @@ namespace SilkySouls3
 
         private void MainWindow_Closing(object sender, CancelEventArgs e)
         {
+            _stateService.Publish(State.AppClosing);
             SettingsManager.Default.WindowLeft = Left;
             SettingsManager.Default.WindowTop = Top;
             SettingsManager.Default.Save();
